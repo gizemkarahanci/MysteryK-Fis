@@ -1,8 +1,8 @@
-# MysteryFiş
+# MysteryK Fiş
 
 Alışveriş fişinin fotoğrafını okuyan, paranın nereye gittiğini gösteren harcama defteri.
 
-**[Tarayıcıda dene](https://gizemkarahanci.github.io/MysteryFis/)** (kurulum ve anahtar gerekmez, örnek fişlerle açılır)
+**[Tarayıcıda dene](https://gizemkarahanci.github.io/MysteryK-Fis/)** (kurulum ve anahtar gerekmez, örnek fişlerle açılır)
 
 ![Özet ekranı](docs/ozet.png)
 

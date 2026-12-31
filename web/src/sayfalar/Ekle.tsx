@@ -65,7 +65,7 @@ export default function Ekle() {
         <input type="file" accept="image/*" onChange={(e) => { oku(e.target.files?.[0]); e.target.value = '' }} />
         <Simge ad="kamera" /><strong>Fişin fotoğrafını çek veya seç</strong><span>Yapay zekâ mağazayı, tarihi, ürünleri ve toplamı okur. Kaydetmeden önce sen kontrol edersin.</span>
       </label>
-      {anahtar && !anahtarAc ? <p className="soluk">Fotoğraf okunması için Google Gemini’ye gönderilir, MysteryFiş’te saklanmaz. <button className="baglanti" onClick={() => setAnahtarAc(true)}>Anahtarı değiştir</button></p>
+      {anahtar && !anahtarAc ? <p className="soluk">Fotoğraf okunması için Google Gemini’ye gönderilir, MysteryK Fiş’te saklanmaz. <button className="baglanti" onClick={() => setAnahtarAc(true)}>Anahtarı değiştir</button></p>
         : anahtarAc && <AnahtarFormu simdiki={anahtar} bitti={(a) => { setAnahtar(a); setAnahtarAc(false) }} />}
       <div className="secenekler">
         <button className="btn ikincil" onClick={() => { setHata(''); setAdim({ ad: 'form', taslak: BOS }) }}><Simge ad="kalem" /> Elle yaz</button>
