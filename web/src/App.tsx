@@ -31,7 +31,7 @@ function Kabuk() {
     <>
       <header className="kasa">
         <button className="tema menu-ac" onClick={() => menu.current?.showModal()} aria-label="Menüyü aç" aria-haspopup="dialog"><Simge ad="liste" /></button>
-        <Link to="/" className="marka">MysteryK <b>Fiş</b></Link>
+        <Link to="/" className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} /><span>MysteryK <b>Fiş</b></span></Link>
         <nav aria-label="Ana menü">
           <Sayfalar />
           <NavLink to="/ekle" className="ekle"><Simge ad="arti" />Fiş ekle</NavLink>
@@ -41,7 +41,7 @@ function Kabuk() {
       {/* Bağlantıya da karartılan boşluğa da dokununca kapanır. */}
       <dialog ref={menu} className="sol-menu" aria-label="Menü" onClick={(e) => { const h = e.target as HTMLElement; if (h === e.currentTarget || h.closest('a')) menu.current?.close() }}>
         <div className="sol-menu-ic">
-          <div className="sol-menu-ust"><span className="marka">MysteryK <b>Fiş</b></span><button className="tema" onClick={() => menu.current?.close()} aria-label="Menüyü kapat"><Simge ad="kapat" /></button></div>
+          <div className="sol-menu-ust"><span className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} /><span>MysteryK <b>Fiş</b></span></span><button className="tema" onClick={() => menu.current?.close()} aria-label="Menüyü kapat"><Simge ad="kapat" /></button></div>
           <nav aria-label="Sayfalar"><Sayfalar /><NavLink to="/ekle"><Simge ad="arti" />Fiş ekle</NavLink></nav>
         </div>
       </dialog>
