@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Butce from './sayfalar/Butce'
 import Detay, { Duzenle } from './sayfalar/Detay'
@@ -20,20 +20,31 @@ function useTema() {
   return [tema, () => setTema(tema === 'dark' ? 'light' : 'dark')] as const
 }
 
+const Sayfalar = () => <><NavLink to="/" end><Simge ad="ozet" />Özet</NavLink><NavLink to="/fisler"><Simge ad="liste" />Fişlerim</NavLink><NavLink to="/butce"><Simge ad="butce" />Bütçe</NavLink></>
+
 function Kabuk() {
+  const menu = useRef<HTMLDialogElement>(null) // telefonda soldan açılan menü
   const [tema, temaDegistir] = useTema()
   const { pathname } = useLocation()
-  useEffect(() => { scrollTo(0, 0) }, [pathname])
+  useEffect(() => { scrollTo(0, 0); menu.current?.close() }, [pathname])
   return (
     <>
       <header className="kasa">
+        <button className="tema menu-ac" onClick={() => menu.current?.showModal()} aria-label="Menüyü aç" aria-haspopup="dialog"><Simge ad="liste" /></button>
         <Link to="/" className="marka">Mystery<b>Fiş</b></Link>
         <nav aria-label="Ana menü">
-          <NavLink to="/" end><Simge ad="ozet" />Özet</NavLink><NavLink to="/fisler"><Simge ad="liste" />Fişlerim</NavLink><NavLink to="/butce"><Simge ad="butce" />Bütçe</NavLink>
+          <Sayfalar />
           <NavLink to="/ekle" className="ekle"><Simge ad="arti" />Fiş ekle</NavLink>
         </nav>
         <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}><Simge ad={tema === 'dark' ? 'gunes' : 'ay'} /></button>
       </header>
+      {/* Bağlantıya da karartılan boşluğa da dokununca kapanır. */}
+      <dialog ref={menu} className="sol-menu" aria-label="Menü" onClick={(e) => { const h = e.target as HTMLElement; if (h === e.currentTarget || h.closest('a')) menu.current?.close() }}>
+        <div className="sol-menu-ic">
+          <div className="sol-menu-ust"><span className="marka">Mystery<b>Fiş</b></span><button className="tema" onClick={() => menu.current?.close()} aria-label="Menüyü kapat"><Simge ad="kapat" /></button></div>
+          <nav aria-label="Sayfalar"><Sayfalar /><NavLink to="/ekle"><Simge ad="arti" />Fiş ekle</NavLink></nav>
+        </div>
+      </dialog>
       <main>
         <Routes>
           <Route path="/" element={<Ozet />} /><Route path="/fisler" element={<Fisler />} /><Route path="/fisler/:id" element={<Detay />} /><Route path="/fisler/:id/duzenle" element={<Duzenle />} />
