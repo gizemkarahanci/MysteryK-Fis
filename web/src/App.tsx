@@ -36,7 +36,7 @@ function Kabuk() {
           <Sayfalar />
           <NavLink to="/ekle" className="ekle"><Simge ad="arti" />Fiş ekle</NavLink>
         </nav>
-        <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}><Simge ad={tema === 'dark' ? 'gunes' : 'ay'} /></button>
+        <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}><Simge ad={tema === 'dark' ? 'gunes' : 'ay'} /><span>{tema === 'dark' ? 'Açık tema' : 'Koyu tema'}</span></button>
       </header>
       {/* Bağlantıya da karartılan boşluğa da dokununca kapanır. */}
       <dialog ref={menu} className="sol-menu" aria-label="Menü" onClick={(e) => { const h = e.target as HTMLElement; if (h === e.currentTarget || h.closest('a')) menu.current?.close() }}>

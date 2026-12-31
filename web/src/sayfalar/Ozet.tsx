@@ -20,23 +20,33 @@ export default function Ozet() {
   const asan = sinirli.filter((k) => sinirDurumu(k.toplam, k.sinir!) !== 'iyi').length
   return (
     <div className="ozet">
-      <section className="yazici" aria-label="Ay özeti">
-        <Kagit key={o.ay} className="cikan">
-          <div className="ay-sec">
-            <button onClick={() => git(ayEkle(ay, -1))} aria-label="Önceki ay"><Simge ad="sol" /></button>
-            <h1>{ayYaz(o.ay)}</h1>
-            <button onClick={() => git(ayEkle(ay, 1))} disabled={ay >= buAy()} aria-label="Sonraki ay"><Simge ad="sag" /></button>
-          </div>
-          <p className="fis-orta">{o.adet} fiş</p>
-          <hr />
-          {o.adet === 0 ? <p className="fis-orta soluk">Bu ay için fiş yok.</p> : o.kategoriler.filter((k) => k.toplam > 0).map((k) => (
-            <Link key={k.kategori} to={`/fisler?${new URLSearchParams({ ay: o.ay, kategori: k.kategori })}`}><Satir ad={KATEGORI_ADI[k.kategori]} tutar={paraYaz(k.toplam)} /></Link>
-          ))}
-          <hr />
-          <div className="ay-toplam"><span>TOPLAM</span><strong>{paraYaz(o.toplam)}</strong></div>
-          <Karsilastirma o={o} />
-        </Kagit>
-      </section>
+      <div className="sol-sutun">
+        <section className="yazici" aria-label="Ay özeti">
+          <Kagit key={o.ay} className="cikan">
+            <div className="ay-sec">
+              <button onClick={() => git(ayEkle(ay, -1))} aria-label="Önceki ay"><Simge ad="sol" /></button>
+              <h1>{ayYaz(o.ay)}</h1>
+              <button onClick={() => git(ayEkle(ay, 1))} disabled={ay >= buAy()} aria-label="Sonraki ay"><Simge ad="sag" /></button>
+            </div>
+            <p className="fis-orta">{o.adet} fiş</p>
+            <hr />
+            {o.adet === 0 ? <p className="fis-orta soluk">Bu ay için fiş yok.</p> : o.kategoriler.filter((k) => k.toplam > 0).map((k) => (
+              <Link key={k.kategori} to={`/fisler?${new URLSearchParams({ ay: o.ay, kategori: k.kategori })}`}><Satir ad={KATEGORI_ADI[k.kategori]} tutar={paraYaz(k.toplam)} /></Link>
+            ))}
+            <hr />
+            <div className="ay-toplam"><span>TOPLAM</span><strong>{paraYaz(o.toplam)}</strong></div>
+            <Karsilastirma o={o} />
+          </Kagit>
+        </section>
+        {o.magazalar.length > 0 && (
+          <section className="kutu">
+            <div className="kutu-bas"><h2>En çok harcanan yerler</h2></div>
+            <ul className="yerler">{o.magazalar.map((m) => (
+              <li key={m.magaza}><Link to={`/fisler?${new URLSearchParams({ ay: o.ay, ara: m.magaza })}`}><Satir ad={<>{m.magaza} <small>{m.adet} fiş</small></>} tutar={paraKisa(m.toplam)} /></Link></li>
+            ))}</ul>
+          </section>
+        )}
+      </div>
 
       <div className="yan">
         <section className="kutu">
@@ -54,14 +64,6 @@ export default function Ozet() {
             </>
           )}
         </section>
-        {o.magazalar.length > 0 && (
-          <section className="kutu">
-            <div className="kutu-bas"><h2>En çok harcanan yerler</h2></div>
-            <ul className="yerler">{o.magazalar.map((m) => (
-              <li key={m.magaza}><Link to={`/fisler?${new URLSearchParams({ ay: o.ay, ara: m.magaza })}`}><Satir ad={<>{m.magaza} <small>{m.adet} fiş</small></>} tutar={paraKisa(m.toplam)} /></Link></li>
-            ))}</ul>
-          </section>
-        )}
       </div>
     </div>
   )
